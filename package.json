@@ -1,0 +1,13 @@
+{
+  "name": "claude-intake",
+  "version": "1.0.0",
+  "description": "Intakeformulier voor de Claude sessies, per mail verstuurd",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "nodemailer": "^10.6.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -316,7 +316,6 @@
 
 <script>
 (function () {
-  var ONTVANGER = "maetakens@gmail.com";
 
   var $ = function (id) { return document.getElementById(id); };
   var screens = { start: $("start"), form: $("formulier"), klaar: $("klaar") };
@@ -441,19 +440,15 @@
     var niv = niveau();
     var totaal = taken(data);
     data["Niveau (automatisch ingeschat)"] = niv.tekst;
-    data._subject = "Claude intake – " + data.Naam + " (" + niv.label + (totaal ? ", ca. " + uren(totaal) + "/week" : "") + ")";
-    data._replyto = data["E-mail"];
-    data._template = "table";
-    data._captcha = "false";
 
     btnVerstuur.disabled = true; btnVerstuur.textContent = "Bezig met versturen…";
-    fetch("https://formsubmit.co/ajax/" + encodeURIComponent(ONTVANGER), {
+    fetch("/api/send", {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify(data)
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (a) {
-        if (!r.ok || String(a.success) !== "true") throw new Error(a.message || "status " + r.status);
+        if (!r.ok || !a.ok) { var e = new Error(a.error || "status " + r.status); e.melding = a.error; throw e; }
       });
     }).then(function () {
       $("klaarTitel").textContent = "Bedankt, " + data.Naam.split(" ")[0] + "! Zo maak je je klaar voor de sessie";
@@ -462,7 +457,7 @@
       history.replaceState(null, "", "#voorbereiden");
     }).catch(function (err) {
       btnVerstuur.disabled = false; btnVerstuur.textContent = "Versturen";
-      toonFout("Versturen is niet gelukt. Probeer het nog een keer; je antwoorden staan er nog.");
+      toonFout(err.melding || "Versturen is niet gelukt. Probeer het nog een keer; je antwoorden staan er nog.");
       console.error(err);
     });
   });
