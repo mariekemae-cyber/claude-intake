@@ -215,24 +215,20 @@
 </div>
 <div class="task"><div class="tnum">2</div>
   <div class="q"><label for="t2">Taak 2 <span class="hint inl">optioneel</span></label>
-    <input id="t2" name="Taak 2" type="text" placeholder="bijv. chatten met klanten"></div>
+    <input id="t2" name="Taak 2" type="text" placeholder="bijv. chatten"></div>
   <div class="trio"><div><label class="sl" for="x_t2_freq">Hoe vaak?</label><select id="x_t2_freq" name="x_t2_freq"><option value="">Kies…</option><option>Dagelijks</option><option>Een paar keer per week</option><option>Wekelijks</option><option>Maandelijks</option></select></div><div><label class="sl" for="x_t2_duur">Hoe lang per keer?</label><select id="x_t2_duur" name="x_t2_duur"><option value="">Kies…</option><option>5 tot 15 minuten</option><option>15 tot 60 minuten</option><option>Meer dan 1 uur</option></select></div><div><label class="sl" for="x_t2_soort">Wat voor taak?</label><select id="x_t2_soort" name="x_t2_soort"><option value="">Kies…</option><option>Rooster of planning maken</option><option>Chatten of klantcontact</option><option>Mailen of schrijven</option><option>Cijfers of Excel</option><option>Rapporteren</option><option>Zoeken of uitzoeken</option><option>Overtypen of kopiëren</option><option>Anders</option></select></div></div>
 </div>
 <div class="task"><div class="tnum">3</div>
   <div class="q"><label for="t3">Taak 3 <span class="hint inl">optioneel</span></label>
-    <input id="t3" name="Taak 3" type="text" placeholder="bijv. een overzicht of rapportage maken"></div>
+    <input id="t3" name="Taak 3" type="text" placeholder="bijv. een rapportage maken"></div>
   <div class="trio"><div><label class="sl" for="x_t3_freq">Hoe vaak?</label><select id="x_t3_freq" name="x_t3_freq"><option value="">Kies…</option><option>Dagelijks</option><option>Een paar keer per week</option><option>Wekelijks</option><option>Maandelijks</option></select></div><div><label class="sl" for="x_t3_duur">Hoe lang per keer?</label><select id="x_t3_duur" name="x_t3_duur"><option value="">Kies…</option><option>5 tot 15 minuten</option><option>15 tot 60 minuten</option><option>Meer dan 1 uur</option></select></div><div><label class="sl" for="x_t3_soort">Wat voor taak?</label><select id="x_t3_soort" name="x_t3_soort"><option value="">Kies…</option><option>Rooster of planning maken</option><option>Chatten of klantcontact</option><option>Mailen of schrijven</option><option>Cijfers of Excel</option><option>Rapporteren</option><option>Zoeken of uitzoeken</option><option>Overtypen of kopiëren</option><option>Anders</option></select></div></div>
 </div>
 
       <div class="q"><span class="label">Welke wil je als eerste samen aanpakken?</span>
         <div class="opts two"><label class="opt"><input type="radio" name="Eerst aanpakken" value="Taak 1"> Taak 1</label><label class="opt"><input type="radio" name="Eerst aanpakken" value="Taak 2"> Taak 2</label><label class="opt"><input type="radio" name="Eerst aanpakken" value="Taak 3"> Taak 3</label><label class="opt"><input type="radio" name="Eerst aanpakken" value="Weet ik nog niet"> Weet ik nog niet</label></div>
       </div>
-      <div class="q"><span class="label">Met welke programma's werk je elke dag? <span class="hint">Alleen de basis.</span></span>
-        <div class="opts two"><label class="opt"><input type="checkbox" name="Programma's" value="Excel"> Excel</label><label class="opt"><input type="checkbox" name="Programma's" value="Word"> Word</label><label class="opt"><input type="checkbox" name="Programma's" value="E-mail"> E-mail</label><label class="opt"><input type="checkbox" name="Programma's" value="Agenda"> Agenda</label><label class="opt"><input type="checkbox" name="Programma's" value="Meetings"> Meetings</label><label class="opt"><input type="checkbox" name="Programma's" value="Chat (bijv. WhatsApp)"> Chat (bijv. WhatsApp)</label></div>
-      </div>
-      <div class="q"><span class="label">Via welk platform doe je meetings?</span>
-        <div class="opts two"><label class="opt"><input type="checkbox" name="Meetingplatform" value="Microsoft Teams"> Microsoft Teams</label><label class="opt"><input type="checkbox" name="Meetingplatform" value="Zoom"> Zoom</label><label class="opt"><input type="checkbox" name="Meetingplatform" value="Google Meet"> Google Meet</label><label class="opt"><input type="checkbox" name="Meetingplatform" value="Anders of geen"> Anders of geen</label></div>
-      </div>
+      <div class="q"><label for="progs">Welke programma's gebruik je vaak per dag?</label>
+        <textarea id="progs" name="Programma's per dag" style="min-height:96px"></textarea></div>
     </section>
 
     <section class="step" hidden>
@@ -254,7 +250,7 @@
     </section>
 
     <section class="step" hidden>
-      <h2>Bon dia! Nog even plannen</h2>
+      <h2>Bon dia!</h2>
       <p class="lead">De sessies geef ik vanuit Curaçao, dus alle tijden zijn Curaçaose tijd. Alles is online.</p>
       <div class="q"><span class="label">Hoe wil je de sessie? <span class="req">*</span></span>
         <div class="opts">
@@ -264,11 +260,8 @@
       </div>
       <div class="q" id="blok-metwie" hidden><label for="metwie">Namelijk met wie? <span class="hint">Je mag meer namen noemen.</span></label>
         <input id="metwie" name="Groepje met" type="text" disabled></div>
-      <div class="q"><span class="label">Welke tijden passen voor jou het beste? <span class="hint">Meerdere antwoorden mogelijk</span></span>
-        <div class="opts two"><label class="opt"><input type="checkbox" name="Beschikbaar" value="Ochtend"> Ochtend</label><label class="opt"><input type="checkbox" name="Beschikbaar" value="Middag"> Middag</label><label class="opt"><input type="checkbox" name="Beschikbaar" value="Einde van de werkdag"> Einde van de werkdag</label><label class="opt"><input type="checkbox" name="Beschikbaar" value="Avond"> Avond</label></div>
-      </div>
-      <div class="q"><label for="dagen">Dagen die goed of juist niet uitkomen</label>
-        <input id="dagen" name="Dagen" type="text"></div>
+      <div class="q"><label for="tijd">Welke tijd komt jou het beste uit, en wanneer?</label>
+        <textarea id="tijd" name="Beste tijd en wanneer" style="min-height:96px"></textarea></div>
       <div class="q"><span class="label">Welk Claude-abonnement heb je nu?</span>
         <div class="opts two"><label class="opt"><input type="radio" name="Abonnement" value="Gratis"> Gratis</label><label class="opt"><input type="radio" name="Abonnement" value="Pro of Max"> Pro of Max</label><label class="opt"><input type="radio" name="Abonnement" value="Via mijn werk (Team of Enterprise)"> Via mijn werk (Team of Enterprise)</label><label class="opt"><input type="radio" name="Abonnement" value="Nog geen account"> Nog geen account</label><label class="opt"><input type="radio" name="Abonnement" value="Weet ik niet"> Weet ik niet</label></div>
       </div>
