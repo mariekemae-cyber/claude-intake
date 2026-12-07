@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude leersessies – intake</title>
+<meta name="robots" content="noindex">
+<style>
+  :root {
+    --bg: #f6f2ea; --card: #fffdf9; --ink: #23201b; --muted: #6d665b;
+    --line: #e3dccf; --accent: #c4623f; --accent-dark: #a44e30; --soft: #f7e9e2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 20px 80px; }
+  header h1 { font-family: Georgia, "Times New Roman", serif; font-size: 2.1rem; line-height: 1.15; margin: 0 0 12px; }
+  header p { color: var(--muted); margin: 0 0 8px; }
+  .time { display: inline-block; margin-top: 8px; padding: 4px 12px; border-radius: 99px; background: var(--soft); color: var(--accent-dark); font-size: .9rem; }
+  fieldset { border: 1px solid var(--line); background: var(--card); border-radius: 16px; padding: 24px; margin: 24px 0 0; min-width: 0; }
+  legend { font-family: Georgia, serif; font-size: 1.25rem; font-weight: 700; padding: 0 8px; }
+  .q { margin-top: 20px; }
+  .q:first-of-type { margin-top: 4px; }
+  .q > label, .q > .label { display: block; font-weight: 600; margin-bottom: 6px; }
+  .hint { display: block; font-weight: 400; color: var(--muted); font-size: .92rem; }
+  .req { color: var(--accent); }
+  input[type=text], input[type=email], input[type=tel], textarea {
+    width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px;
+    background: #fff; color: var(--ink); font: inherit;
+  }
+  textarea { min-height: 96px; resize: vertical; }
+  input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .opts { display: grid; gap: 8px; }
+  .opts.two { grid-template-columns: 1fr 1fr; }
+  .opt { display: flex; gap: 10px; align-items: flex-start; padding: 11px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; cursor: pointer; font-weight: 400; }
+  .opt:hover { border-color: var(--accent); }
+  .opt:has(input:checked) { border-color: var(--accent); background: var(--soft); }
+  .opt input { margin-top: 5px; accent-color: var(--accent); flex: none; }
+  .hp { position: absolute; left: -9999px; }
+  button {
+    margin-top: 28px; width: 100%; padding: 16px; border: 0; border-radius: 12px;
+    background: var(--accent); color: #fff; font: inherit; font-weight: 700; font-size: 1.05rem; cursor: pointer;
+  }
+  button:hover { background: var(--accent-dark); }
+  button:disabled { opacity: .6; cursor: wait; }
+  .msg { margin-top: 16px; padding: 14px 16px; border-radius: 10px; background: #fbe4e0; color: #8a2c1b; }
+  .small { color: var(--muted); font-size: .88rem; margin-top: 14px; text-align: center; }
+  #bedankt { text-align: center; padding: 60px 20px; }
+  #bedankt h1 { font-family: Georgia, serif; font-size: 2rem; }
+  [hidden] { display: none !important; }
+  @media (max-width: 560px) { .row, .opts.two { grid-template-columns: 1fr; } fieldset { padding: 18px; } header h1 { font-size: 1.7rem; } }
+</style>
+</head>
+<body>
+<main>
+
+<div id="formulier">
+<header>
+  <h1>Claude leersessies – even kennismaken</h1>
+  <p>Leuk dat je meedoet! Met dit formulier kijk ik waar je nu staat en wat je wilt leren, zodat de sessie precies aansluit op jouw werk. Er zijn geen foute antwoorden: "ik heb nog nooit iets met AI gedaan" is een prima startpunt.</p>
+  <span class="time">Invullen duurt ongeveer 5 minuten</span>
+  <span class="time">Alle sessies zijn online</span>
+</header>
+
+<form id="intake" novalidate>
+  <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+  <fieldset>
+    <legend>1. Over jou</legend>
+    <div class="row">
+      <div class="q"><label for="naam">Naam <span class="req">*</span></label>
+        <input id="naam" name="Naam" type="text" required autocomplete="name"></div>
+      <div class="q"><label for="email">E-mailadres <span class="req">*</span></label>
+        <input id="email" name="E-mail" type="email" required autocomplete="email"></div>
+    </div>
+    <div class="row">
+      <div class="q"><label for="tel">Telefoonnummer <span class="hint">Handig voor het inplannen (optioneel)</span></label>
+        <input id="tel" name="Telefoon" type="tel" autocomplete="tel"></div>
+      <div class="q"><label for="rol">Wat doe je voor werk? <span class="hint">Functie of rol in het kort</span></label>
+        <input id="rol" name="Functie" type="text"></div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>2. Waar sta je nu?</legend>
+    <div class="q"><span class="label">Wat past het best bij jou? <span class="req">*</span></span>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="Startpunt" required value="Nog (bijna) nooit AI gebruikt"> Ik heb nog (bijna) nooit met AI gewerkt</label>
+        <label class="opt"><input type="radio" name="Startpunt" value="Gebruikt vooral ChatGPT, Claude nog niet"> Ik gebruik vooral ChatGPT, Claude nog niet</label>
+        <label class="opt"><input type="radio" name="Startpunt" value="Claude net gedownload"> Ik heb Claude net gedownload, maar doe er nog weinig mee</label>
+        <label class="opt"><input type="radio" name="Startpunt" value="Gebruikt Claude af en toe"> Ik gebruik Claude af en toe voor losse vragen</label>
+        <label class="opt"><input type="radio" name="Startpunt" value="Gebruikt Claude (bijna) dagelijks"> Ik gebruik Claude (bijna) dagelijks in mijn werk</label>
+      </div>
+    </div>
+
+    <!-- Alleen voor mensen die nog niets met AI doen -->
+    <div id="blok-nieuw" hidden>
+      <div class="q"><span class="label">Wat heeft je tot nu toe tegengehouden? <span class="hint">Meerdere antwoorden mogelijk</span></span>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="Hield tegen" value="Weet niet waar te beginnen"> Ik weet niet waar ik moet beginnen</label>
+          <label class="opt"><input type="checkbox" name="Hield tegen" value="Geen tijd gehad"> Ik heb er gewoon nog geen tijd voor gehad</label>
+          <label class="opt"><input type="checkbox" name="Hield tegen" value="Ziet het nut nog niet"> Ik zie nog niet wat ik eraan heb in mijn werk</label>
+          <label class="opt"><input type="checkbox" name="Hield tegen" value="Vertrouwt de antwoorden niet"> Ik vertrouw de antwoorden niet</label>
+          <label class="opt"><input type="checkbox" name="Hield tegen" value="Zorgen over privacy"> Ik maak me zorgen over privacy of gevoelige gegevens</label>
+          <label class="opt"><input type="checkbox" name="Hield tegen" value="Vindt het ingewikkeld"> Het lijkt me ingewikkeld of technisch</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alleen voor mensen die al ChatGPT of Claude gebruiken -->
+    <div id="blok-gebruiker" hidden>
+      <div class="q"><span class="label">Wat heb je al eens gedaan met ChatGPT of Claude?
+        <span class="hint">Vink aan wat je echt al een keer gedaan hebt. Zo zie ik je niveau zonder dat je jezelf een cijfer hoeft te geven.</span></span>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="Al gedaan" data-punt="1" value="Vraag gesteld"> Een vraag gesteld en het antwoord gebruikt</label>
+          <label class="opt"><input type="checkbox" name="Al gedaan" data-punt="1" value="Tekst of mail laten schrijven"> Een tekst of e-mail laten schrijven of verbeteren</label>
+          <label class="opt"><input type="checkbox" name="Al gedaan" data-punt="1" value="Bestand of foto geüpload"> Een bestand of foto geüpload (pdf, Excel, screenshot)</label>
+          <label class="opt"><input type="checkbox" name="Al gedaan" data-punt="1" value="Doorgevraagd tot het goed was"> Een paar keer doorgevraagd tot het antwoord echt goed was</label>
+          <label class="opt"><input type="checkbox" name="Al gedaan" data-punt="2" value="Vaste instructies of project"> Vaste instructies of een project ingesteld, zodat ik niet alles opnieuw hoef uit te leggen</label>
+          <label class="opt"><input type="checkbox" name="Al gedaan" data-punt="2" value="Document, spreadsheet of presentatie laten maken"> Een compleet document, spreadsheet of presentatie laten maken</label>
+          <label class="opt"><input type="checkbox" name="Al gedaan" data-punt="2" value="Koppeling met mail, agenda of bestanden"> Gekoppeld aan mijn mail, agenda of bestanden</label>
+          <label class="opt"><input type="checkbox" name="Al gedaan" data-punt="2" value="Iets geautomatiseerd of gebouwd"> Iets geautomatiseerd of laten bouwen (vaste taak, tool, site)</label>
+        </div>
+      </div>
+      <div class="q"><span class="label">Waar gebruik je het nu voor? <span class="hint">Meerdere antwoorden mogelijk</span></span>
+        <div class="opts two">
+          <label class="opt"><input type="checkbox" name="Gebruikt het voor" value="E-mails"> E-mails schrijven of beantwoorden</label>
+          <label class="opt"><input type="checkbox" name="Gebruikt het voor" value="Teksten"> Teksten schrijven of verbeteren</label>
+          <label class="opt"><input type="checkbox" name="Gebruikt het voor" value="Samenvatten"> Lange stukken samenvatten</label>
+          <label class="opt"><input type="checkbox" name="Gebruikt het voor" value="Ideeën"> Ideeën bedenken, sparren</label>
+          <label class="opt"><input type="checkbox" name="Gebruikt het voor" value="Opzoeken"> Dingen opzoeken of laten uitleggen</label>
+          <label class="opt"><input type="checkbox" name="Gebruikt het voor" value="Cijfers en Excel"> Cijfers, Excel, formules</label>
+          <label class="opt"><input type="checkbox" name="Gebruikt het voor" value="Vertalen"> Vertalen</label>
+          <label class="opt"><input type="checkbox" name="Gebruikt het voor" value="Beeld"> Afbeeldingen of design</label>
+          <label class="opt"><input type="checkbox" name="Gebruikt het voor" value="Privé"> Vooral privé (recepten, reizen, e.d.)</label>
+        </div>
+      </div>
+      <div class="q"><label for="laatste">Wat was het laatste dat je aan ChatGPT of Claude vroeg?
+        <span class="hint">Het liefst letterlijk: plak of typ je vraag zoals je hem stelde. Dit zegt mij het meest over waar we kunnen winnen.</span></label>
+        <textarea id="laatste" name="Laatste vraag aan AI"></textarea></div>
+      <div class="q"><label for="tegen">Wat valt je tegen of waar loop je op vast?
+        <span class="hint">Bijvoorbeeld: te algemene antwoorden, klinkt niet als mij, ik moet steeds alles opnieuw uitleggen.</span></label>
+        <textarea id="tegen" name="Valt tegen of loopt vast op"></textarea></div>
+    </div>
+
+    <div class="q"><span class="label">Heb je een betaald Claude-abonnement?</span>
+      <div class="opts two">
+        <label class="opt"><input type="radio" name="Abonnement" value="Gratis versie"> Nee, de gratis versie</label>
+        <label class="opt"><input type="radio" name="Abonnement" value="Betaald"> Ja, betaald</label>
+        <label class="opt"><input type="radio" name="Abonnement" value="Nog geen account"> Ik heb nog geen account</label>
+        <label class="opt"><input type="radio" name="Abonnement" value="Weet ik niet"> Weet ik niet</label>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>3. Jouw werk</legend>
+    <div class="q"><label for="week">Waar gaat de meeste tijd van je werkweek in zitten?
+      <span class="hint">Noem de twee of drie taken die het meeste tijd kosten. Bijvoorbeeld: offertes maken, mails beantwoorden, planning, rapportages.</span></label>
+      <textarea id="week" name="Meeste tijd gaat naar"></textarea></div>
+    <div class="q"><label for="herhaal">Wat doe je elke week opnieuw, op bijna dezelfde manier?
+      <span class="hint">Overtypen, dezelfde soort mail, een vast overzicht maken. Hier kijken we of het automatisch kan.</span></label>
+      <textarea id="herhaal" name="Terugkerende taken"></textarea></div>
+    <div class="q"><label for="weg">Als je morgen één taak uit handen mocht geven, welke zou dat zijn?</label>
+      <input id="weg" name="Eén taak uit handen geven" type="text"></div>
+    <div class="q"><label for="programmas">Met welke programma's werk je dagelijks?
+      <span class="hint">Bijvoorbeeld: Outlook, Gmail, Excel, Word, een boekhoud- of CRM-systeem.</span></label>
+      <input id="programmas" name="Programma's" type="text"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>4. Wat wil je eruit halen?</legend>
+    <div class="q"><span class="label">Welke van deze vragen heb jij ook?
+        <span class="hint">Dit zijn vragen die in dit soort trainingen het vaakst gesteld worden. Vink aan wat je herkent.</span></span>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" name="Herkent de vraag" value="Waar begin ik?"> Waar begin ik eigenlijk?</label>
+        <label class="opt"><input type="checkbox" name="Herkent de vraag" value="Verschil met ChatGPT"> Wat is het verschil met ChatGPT, en moet ik overstappen?</label>
+        <label class="opt"><input type="checkbox" name="Herkent de vraag" value="Hoe stel ik een goede vraag?"> Hoe stel ik een vraag zodat het antwoord in één keer goed is?</label>
+        <label class="opt"><input type="checkbox" name="Herkent de vraag" value="Klopt het wat hij zegt?"> Hoe weet ik of het klopt wat hij zegt?</label>
+        <label class="opt"><input type="checkbox" name="Herkent de vraag" value="Privacy en klantgegevens"> Mag ik klantgegevens of vertrouwelijke stukken invoeren?</label>
+        <label class="opt"><input type="checkbox" name="Herkent de vraag" value="Schrijven in mijn eigen stijl"> Hoe laat ik hem schrijven zoals ik zelf schrijf?</label>
+        <label class="opt"><input type="checkbox" name="Herkent de vraag" value="Niet steeds alles opnieuw uitleggen"> Hoe voorkom ik dat ik steeds alles opnieuw moet uitleggen?</label>
+        <label class="opt"><input type="checkbox" name="Herkent de vraag" value="Werken met mijn bestanden"> Kan hij werken met mijn eigen bestanden, Excel en pdf's?</label>
+        <label class="opt"><input type="checkbox" name="Herkent de vraag" value="Koppelen met mail en agenda"> Kan hij bij mijn mail, agenda en documenten?</label>
+        <label class="opt"><input type="checkbox" name="Herkent de vraag" value="Terugkerende taken automatiseren"> Kan hij taken die elke week terugkomen van me overnemen?</label>
+        <label class="opt"><input type="checkbox" name="Herkent de vraag" value="Welk abonnement?"> Welk abonnement heb ik nodig en is het dat waard?</label>
+        <label class="opt"><input type="checkbox" name="Herkent de vraag" value="Zelf iets bouwen"> Kan ik er zelf iets mee bouwen, zoals een site of tool?</label>
+      </div>
+    </div>
+    <div class="q"><label for="vraag">Welke vraag van jou staat er niet tussen?</label>
+      <textarea id="vraag" name="Eigen vraag"></textarea></div>
+    <div class="q"><label for="geslaagd">Maak de zin af: "De sessie is voor mij geslaagd als ik daarna…"</label>
+      <textarea id="geslaagd" name="Geslaagd als ik daarna"></textarea></div>
+    <div class="q"><label for="sterk">Waar weet je al veel van of ben je al handig in?
+      <span class="hint">Dan slaan we dat over, of je kunt er een collega mee helpen.</span></label>
+      <input id="sterk" name="Weet al veel van" type="text"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>5. De sessie</legend>
+    <div class="q"><span class="label">Hoe wil je de sessie het liefst? <span class="req">*</span></span>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="Vorm" required value="1-op-1"> 1-op-1 gesprek</label>
+        <label class="opt"><input type="radio" name="Vorm" value="Klein groepje"> Samen met een klein groepje</label>
+        <label class="opt"><input type="radio" name="Vorm" value="Geen voorkeur"> Maakt mij niet uit</label>
+      </div>
+    </div>
+    <div class="q"><label for="metwie">Met wie zou je in een groepje willen? <span class="hint">Optioneel</span></label>
+      <input id="metwie" name="Groepje met" type="text"></div>
+    <div class="q"><span class="label">Wanneer kun je meestal? <span class="hint">Meerdere antwoorden mogelijk</span></span>
+      <div class="opts two">
+        <label class="opt"><input type="checkbox" name="Beschikbaar" value="Ochtend"> Ochtend</label>
+        <label class="opt"><input type="checkbox" name="Beschikbaar" value="Middag"> Middag</label>
+        <label class="opt"><input type="checkbox" name="Beschikbaar" value="Einde werkdag"> Einde van de werkdag</label>
+        <label class="opt"><input type="checkbox" name="Beschikbaar" value="Avond"> Avond</label>
+      </div>
+    </div>
+    <div class="q"><label for="dagen">Dagen die goed of juist niet uitkomen</label>
+      <input id="dagen" name="Dagen" type="text"></div>
+    <div class="q"><label for="meenemen">Welke echte taak uit je werk wil je meenemen om samen aan te werken?
+      <span class="hint">Een mail die je moet schrijven, een overzicht dat je moet maken, een offerte. Dan heb je na de sessie meteen iets af.</span></label>
+      <textarea id="meenemen" name="Taak om mee te nemen"></textarea></div>
+    <div class="q"><label for="overig">Wil je nog iets kwijt?</label>
+      <textarea id="overig" name="Overige opmerkingen"></textarea></div>
+  </fieldset>
+
+  <div id="fout" class="msg" role="alert" hidden></div>
+  <button type="submit" id="verstuur">Versturen</button>
+  <p class="small">Je antwoorden worden alleen gebruikt om jouw sessie voor te bereiden en in te plannen.</p>
+</form>
+</div>
+
+<div id="bedankt" hidden>
+  <h1>Bedankt<span id="bedanktNaam"></span>!</h1>
+  <p>Je antwoorden zijn verstuurd. Ik neem contact met je op om de sessie in te plannen.</p>
+</div>
+
+</main>
+<script>
+  // ▼▼▼ HIER JE EIGEN E-MAILADRES INVULLEN ▼▼▼
+  const ONTVANGER = "maetakens@gmail.com";
+  // ▲▲▲ Daar komen alle ingevulde formulieren binnen (via formsubmit.co) ▲▲▲
+
+  const form = document.getElementById("intake");
+  const fout = document.getElementById("fout");
+  const knop = document.getElementById("verstuur");
+
+  function toonFout(tekst) { fout.textContent = tekst; fout.hidden = false; fout.scrollIntoView({ block: "center", behavior: "smooth" }); }
+
+  // Vervolgvragen tonen die passen bij het startpunt
+  const blokNieuw = document.getElementById("blok-nieuw");
+  const blokGebruiker = document.getElementById("blok-gebruiker");
+  function zetBlok(blok, aan) {
+    blok.hidden = !aan;
+    blok.querySelectorAll("input, textarea").forEach(el => el.disabled = !aan);
+  }
+  function kiesRoute() {
+    const gekozen = form.querySelector("input[name=Startpunt]:checked");
+    const nieuw = gekozen && gekozen.value.startsWith("Nog");
+    zetBlok(blokNieuw, !!gekozen && nieuw);
+    zetBlok(blokGebruiker, !!gekozen && !nieuw);
+  }
+  form.querySelectorAll("input[name=Startpunt]").forEach(r => r.addEventListener("change", kiesRoute));
+  kiesRoute();
+
+  // Niveau op basis van wat iemand al echt gedaan heeft (basis = 1 punt, gevorderd = 2)
+  function niveau() {
+    if (blokGebruiker.hidden) return "Starter";
+    let punten = 0;
+    blokGebruiker.querySelectorAll("input[data-punt]:checked").forEach(c => punten += Number(c.dataset.punt));
+    const label = punten <= 2 ? "Starter" : punten <= 6 ? "Basis" : "Gevorderd";
+    return label + " (" + punten + " van 12 punten)";
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    fout.hidden = true;
+
+    if (!form.checkValidity()) {
+      const eerste = form.querySelector(":invalid");
+      toonFout("Vul nog even je naam, e-mailadres en de vragen met een * in.");
+      if (eerste) eerste.focus({ preventScroll: true });
+      return;
+    }
+    if (!ONTVANGER.includes("@")) {
+      toonFout("Het formulier is nog niet gekoppeld aan een e-mailadres (zie ONTVANGER onderaan in het bestand).");
+      return;
+    }
+
+    // Antwoorden verzamelen; meerkeuze wordt één regel met komma's
+    const data = {};
+    for (const [k, v] of new FormData(form).entries()) {
+      const waarde = String(v).trim();
+      if (!waarde) continue;
+      data[k] = data[k] ? data[k] + ", " + waarde : waarde;
+      if (k === "Startpunt") data["Niveau (automatisch ingeschat)"] = niveau();
+    }
+    if (data._honey) return; // spambot
+    data._subject = "Claude intake – " + data.Naam;
+    data._replyto = data["E-mail"];
+    data._template = "table";
+    data._captcha = "false";
+
+    knop.disabled = true; knop.textContent = "Bezig met versturen…";
+    try {
+      const r = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(ONTVANGER), {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(data)
+      });
+      const antwoord = await r.json().catch(() => ({}));
+      if (!r.ok || String(antwoord.success) !== "true") throw new Error(antwoord.message || "status " + r.status);
+      document.getElementById("bedanktNaam").textContent = ", " + data.Naam.split(" ")[0];
+      document.getElementById("formulier").hidden = true;
+      document.getElementById("bedankt").hidden = false;
+      window.scrollTo(0, 0);
+    } catch (err) {
+      knop.disabled = false; knop.textContent = "Versturen";
+      toonFout("Versturen is niet gelukt. Probeer het nog een keer; je antwoorden staan er nog.");
+      console.error(err);
+    }
+  });
+</script>
+</body>
+</html>
